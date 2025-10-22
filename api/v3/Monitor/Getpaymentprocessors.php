@@ -7,7 +7,7 @@
  * @return array API result descriptor
  * @see civicrm_api3_create_success
  * @see civicrm_api3_create_error
- * @throws API_Exception
+ * @throws CRM_Core_Exception
  */
 function civicrm_api3_monitor_Getpaymentprocessors($params) {
   $types = array();
@@ -22,9 +22,9 @@ function civicrm_api3_monitor_Getpaymentprocessors($params) {
       }
     }
   }
-  catch (CiviCRM_API3_Exception $e) {
+  catch (CRM_Core_Exception $e) {
     $error = $e->getMessage();
-    throw new API_Exception(/*errorMessage*/ ts('Cannot find the available payment processor types', array('domain' => 'com.aghstrategies.civimonitor')), /*errorCode*/ 10);
+    throw new CRM_Core_Exception(/*errorMessage*/ ts('Cannot find the available payment processor types', array('domain' => 'com.aghstrategies.civimonitor')), /*errorCode*/ 10);
   }
 
   // Get processors
@@ -45,9 +45,9 @@ function civicrm_api3_monitor_Getpaymentprocessors($params) {
       }
     }
   }
-  catch (CiviCRM_API3_Exception $e) {
+  catch (CRM_Core_Exception $e) {
     $error = $e->getMessage();
-    throw new API_Exception(/*errorMessage*/ ts('Cannot find the available payment processors', array('domain' => 'com.aghstrategies.civimonitor')), /*errorCode*/ 20);
+    throw new CRM_Core_Exception(/*errorMessage*/ ts('Cannot find the available payment processors', array('domain' => 'com.aghstrategies.civimonitor')), /*errorCode*/ 20);
   }
 
   return civicrm_api3_create_success($returnValues, $params, 'monitor', 'Getpaymentprocessors');
