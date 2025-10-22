@@ -18,7 +18,7 @@ function civicrm_api3_monitor_Getpaymentprocessors($params) {
     $result = civicrm_api3('PaymentProcessorType', 'get');
     if (is_array($result['values'])) {
       foreach ($result['values'] as $id => $type) {
-        $types[$id] = CRM_Utils_Array::value('title', $type);
+        $types[$id] = $type['title'] ?? NULL;
       }
     }
   }
